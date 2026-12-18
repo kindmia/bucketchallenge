@@ -1,36 +1,13 @@
-<!--
-=====================================================================
-  PHYSICAL COMPUTING PROJECT – DOCUMENTATION TEMPLATE
-=====================================================================
-  How to use this template:
-  1. Replace every [placeholder in square brackets] with your own content.
-  2. Delete these instruction comments once you've filled a section.
-     They are invisible on GitHub but still clutter the file.
-  3. Keep the section order – reviewers look for things in the same place.
-  4. Test your docs: could a classmate rebuild your project using ONLY
-     this README and the files in this repo? If not, keep writing.
-  See SUBMISSION_CHECKLIST.md before you hand in.
-=====================================================================
--->
+# Bucket Challenge
 
-# [Project Name]
-
-<!-- One or two sentences: what is it, who is it for, why is it fun/useful?
-     Then a hero image or GIF of the finished project. -->
-
-[Project Name] is a [party game / interactive installation / tool / …] for [number] players that [what it does in one sentence]. It was built as part of the *Physical Computing* module at OST.
+Bucket Challenge is a physical ball-throwing game. A distance sensor detects when a ball enters the bucket and sends a `POINT` message via ESP-NOW to the game controller. The controller updates the score and gives feedback through an LCD, LEDs, a buzzer and a servo.
 
 ![Finished project](docs/assets/images/hero.jpg)
 
 ▶️ **[Watch the demo video](docs/assets/video/demo.mp4)**
-<!-- Show the project IN USE by real people, 30–90 s. Drag & drop the video into the
-     README editor on github.com, or link YouTube/Vimeo.
-     ⚠️ Do NOT link a school OneDrive/SharePoint folder – outsiders can't open it. -->
 
 **Team:** [Name 1](https://github.com/username1), [Name 2](https://github.com/username2)  
 **Course:** Physical Computing, OST – [Semester, Year]
-
-<!-- Optional: offer a second language, e.g. [Deutsche Version](README_DE.md) -->
 
 ---
 
@@ -49,80 +26,62 @@
 
 ## Concept
 
-<!-- Explain the IDEA, not the technology.
-     - What problem, experience or feeling are you designing for?
-     - Where did the idea come from? (Inspiration, references, existing games)
-     - Who is the target audience and in which context is it used?
-     - What makes it "physical"? Why is it better as an object than an app? -->
+**Brief:** Create a physical game in which players interact with a real object and receive immediate feedback.
 
-**Brief:** [The one-sentence brief you worked from, e.g. "Invent a game or redesign an existing one by developing an interaction that goes beyond the screen."]
+**Idea:** Bucket Challenge is a ball-throwing game. A distance sensor detects a ball entering the bucket. The detection is sent wirelessly to the game controller using ESP-NOW. The controller assigns the point to the active player and updates the game feedback.
 
-**Idea:** [Describe the core idea in a short paragraph.]
+**Inspiration:** [Add the inspiration or references behind the game.]
 
-**Inspiration:** [What inspired you – a board game, a toy, an everyday annoyance, …]
+**Target audience & context:** The game is designed for [add target audience] and can be played in [add intended context/location].
 
-**Target audience & context:** [Who uses it, where, and for how long?]
+**Motivation:** The project explores how physical interaction, wireless communication and immediate feedback can be combined in a game.
 
-**Motivation:** [Why did you want to build this? What did you want to explore?]
+**Goal of the player:** Score nine points. The game progresses through three-point milestones and ends when the active player reaches nine points.
 
-**Goal of the user/player:** [What is the user trying to achieve? How do you win/finish?]
-
-<!-- Optional: early sketches or a concept drawing help a lot. -->
 ![Concept sketch](docs/assets/images/concept-sketch.jpg)
 
 ---
 
 ## How to Play / How to Use
 
-<!-- Step-by-step from the user's perspective, from switching it on to the end.
-     Write it so that someone who has never seen the project can use it. -->
-
-1. **Start:** [e.g. Plug in the USB power bank. The display shows "Press START".]
-2. **Countdown:** [e.g. Press the green button – a 3-2-1 countdown plays on the buzzer.]
-3. **Play:** [Describe the main loop / what the player does.]
-4. **Feedback:** [How does the device show progress, warnings, score? (LEDs, sounds, display)]
-5. **End:** [How does a round end? How is the result shown?]
-6. **Reset:** [How do you start a new round?]
+1. **Start:** Switch on both devices. The game controller displays the game-mode selection.
+2. **Choose a mode:** Press button A for single-player mode or button B for two-player mode.
+3. **Play:** Throw a ball into the bucket. When the distance sensor detects the ball within the configured distance, it sends a `POINT` message to the controller.
+4. **Feedback:** The controller adds one point to the active player, plays a sound and updates the LCD. The LEDs indicate the current player or the idle state. The servo movement changes with the level.
+5. **Level progression:** At 3 and 6 points, the display announces the next level. At 9 points, the game ends and asks for a reset.
+6. **Reset:** Press button C once to request a reset. Press it again to confirm and return to the main menu.
 
 ---
 
 ## Key Interactions
 
-<!-- This is the heart of a physical computing project: the mapping between
-     what the HUMAN does (input) and what the OBJECT does (output).
-     List every interaction. Add a short GIF/photo for the most important ones. -->
-
 | # | User action (input) | Sensor / component | System response (output) |
 |---|---------------------|--------------------|--------------------------|
-| 1 | [Presses the big red button] | [Arcade button on GPIO 5] | [LED ring turns red, buzzer beeps] |
-| 2 | [Tilts the device] | [Modulino Movement (IMU)] | [Ball on the LED matrix rolls in that direction] |
-| 3 | [Holds hand over the box] | [Distance sensor] | [Melody gets faster the closer the hand is] |
-| 4 | [ … ] | [ … ] | [ … ] |
+| 1 | Press button A | Modulino Buttons | Starts single-player mode; LEDs turn red. |
+| 2 | Press button B | Modulino Buttons | Starts two-player mode; LEDs show red and blue. |
+| 3 | Press the red or blue player button | Digital input A0 or A1 | Selects the active player in two-player mode and updates the LED colour and score display. |
+| 4 | Throw a ball into the bucket | Modulino Distance sensor | Detects the ball below the configured distance threshold and sends `POINT` via ESP-NOW. |
+| 5 | A point is received | ESP-NOW receiver | Increases the active player's score, plays a buzzer tone and updates the LCD and servo level. |
+| 6 | Press button C | Modulino Buttons | First press asks for reset confirmation; second press resets the game. |
 
-<!-- Show the most important interactions as short GIFs (2–5 s each), one per gesture. -->
-
-| Push it | Twist it | Shake it |
-|---------|----------|----------|
-| ![push](docs/assets/images/interaction-push.gif) | ![twist](docs/assets/images/interaction-twist.gif) | ![shake](docs/assets/images/interaction-shake.gif) |
-
-<!-- Optional but recommended: a state diagram of your program.
-     GitHub renders Mermaid diagrams directly – edit the one below. -->
+### Program state flow
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
-    Idle --> Countdown: Start button pressed
-    Countdown --> Playing: 3-2-1 finished
-    Playing --> Playing: Correct input / +1 point
-    Playing --> GameOver: Timer runs out
-    GameOver --> Idle: Reset button pressed
+    Idle --> SinglePlayer: Button A
+    Idle --> TwoPlayer: Button B
+    SinglePlayer --> SinglePlayer: POINT received / score +1
+    TwoPlayer --> TwoPlayer: POINT received / active player's score +1
+    TwoPlayer --> TwoPlayer: Red or blue player button
+    SinglePlayer --> GameOver: 9 points
+    TwoPlayer --> GameOver: 9 points
+    GameOver --> Idle: Reset confirmed
+    SinglePlayer --> Idle: Reset confirmed
+    TwoPlayer --> Idle: Reset confirmed
 ```
 
-**Design decisions:** [Why did you choose these inputs/outputs? What did you try that didn't work for users? What feedback (sound, light, haptics) makes the interaction feel clear?]
-
-<!-- Project-specific content: if your project has content beyond the hardware
-     (word lists, quiz questions, songs/melodies, levels, card decks…), add a
-     section here explaining where it lives and how to change or extend it. -->
+**Design decisions:** The distance sensor makes scoring contactless. ESP-NOW allows the sensor device to communicate wirelessly with the game controller. The LCD, LEDs and buzzer provide visual and audible feedback. The servo adds a physical response that becomes more active as the level increases.
 
 ---
 
@@ -130,169 +89,139 @@ stateDiagram-v2
 
 ### Hardware
 
-<!-- Full bill of materials. Be specific (exact model, not just "a sensor"),
-     add a link where to buy it. A copy is in hardware/BOM.csv. -->
+The following components are identifiable from the source code. Confirm exact board models, quantities and wiring before building.
 
-| Qty | Component | Notes / Link |
-|-----|-----------|--------------|
-| 1 | [Arduino Nano ESP32] | [link] |
-| 1 | [Arduino Modulino Buzzer] | Qwiic / I²C |
-| 2 | [Illuminated arcade button, 30 mm] | [link] |
-| 1 | [Grove LCD 16×2 (I²C)] | [link] |
-| 1 | [USB-C power bank, ≥ 1 A] | |
-| – | Jumper wires, Qwiic cables, screws (M3 × 10) | |
-| – | 3D-printed enclosure | see [3D-Printed Parts](#3d-printed-parts) |
+| Qty | Component | Notes |
+|-----|-----------|-------|
+| 1 | Microcontroller for the distance-sensor sender | Runs `main_arduino2.py`; exact model to be added. |
+| 1 | Microcontroller for the game controller | Runs `main_arduino1.py`; exact model to be added. |
+| 1 | Modulino Distance sensor | Connected via I²C. |
+| 1 | LCD, 16×2 | I²C address `0x27`. |
+| 1 | Modulino Pixels | Controls 8 LEDs. |
+| 1 | Modulino Buzzer | Plays the point sound. |
+| 1 | Modulino Buttons | Used for game mode selection and reset. |
+| 1 | Servo motor | PWM signal on pin `A2`, 50 Hz. |
+| 2 | External player buttons | Red on `A0`, blue on `A1`; internal pull-ups enabled. |
+| – | Ball and bucket | Used for the physical game interaction. |
+| – | Cables and power supply | Exact types and requirements to be added. |
 
 ### Software
 
-- [MicroPython firmware for Arduino Nano ESP32 – version x.y](https://micropython.org/download/)
-- [Arduino MicroPython Installer](https://labs.arduino.cc/en/labs/micropython-installer) (to flash the firmware)
-- [Visual Studio Code](https://code.visualstudio.com/) with the [MicroPython for Arduino](https://github.com/ost-micropython-extension/micropython-for-arduino) extension (to upload code and install libraries)
+- MicroPython firmware compatible with both microcontroller boards.
+- [Arduino MicroPython Installer](https://labs.arduino.cc/en/labs/micropython-installer), if using a supported Arduino board.
+- [Visual Studio Code](https://code.visualstudio.com/) with a suitable MicroPython extension, or another way to upload and run MicroPython files.
 
 ### Libraries
 
-<!-- Every library your code imports that isn't built in. Say where to get it
-     and which version you used. If you copied it into src/lib, say so. -->
-
-| Library | Purpose | Source |
-|---------|---------|--------|
-| `modulino` | Buzzer / Modulino sensors | [arduino/arduino-modulino-mpy](https://github.com/arduino/arduino-modulino-mpy) |
-| `[lcd_i2c.py]` | LCD driver | included in `src/lib/` |
-| `network`, `machine`, `time` | WiFi, pins, timing | built into MicroPython |
+| Library / module | Purpose | Source |
+|------------------|---------|--------|
+| `modulino` | Distance sensor, pixels, buzzer and buttons | [arduino/arduino-modulino-mpy](https://github.com/arduino/arduino-modulino-mpy) |
+| `lcd_i2c` | Controls the 16×2 I²C LCD | Project dependency; add the source/repository used. |
+| `espnow_manager` / `micropython_utilities` | ESP-NOW communication | Add the exact library/repository version used. |
+| `machine`, `time`, `random`, `math` | Hardware access, timing and calculations | Built-in MicroPython modules. |
 
 ---
 
 ## How to Build
 
-<!-- Imagine a classmate with your parts on the table. Guide them through
-     building it, in order, with photos. Number the steps. -->
-
 ### 1. Wiring
 
-<!-- A wiring diagram is REQUIRED. Fritzing, Cirkit Designer, Wokwi, or a clean
-     hand drawing are all fine. Put the source file in hardware/wiring/.
-     Also add a pin table – it's the quickest reference. -->
+The code specifies the following connections. Add a wiring diagram that matches the physical setup.
 
 ![Wiring diagram](hardware/wiring/wiring-diagram.png)
 
-| Component | Component pin | Board pin |
-|-----------|---------------|-----------|
-| Green button | Signal | D2 |
-| Green button LED | + | D3 (via 220 Ω) |
-| LCD | SDA / SCL | A4 / A5 (I²C) |
-| Modulino Buzzer | Qwiic | Qwiic connector |
-| [ … ] | | |
+| Component | Component pin / interface | Board pin / setting |
+|-----------|----------------------------|---------------------|
+| Distance sensor | I²C | `I2C(1)` |
+| LCD | I²C | `I2C(1)`, address `0x27` |
+| Servo | PWM signal | `A2`, 50 Hz |
+| Red player button | Signal | `A0`, internal pull-up |
+| Blue player button | Signal | `A1`, internal pull-up |
+| Modulino Pixels | Modulino interface | According to Modulino library |
+| Modulino Buzzer | Modulino interface | According to Modulino library |
+| Modulino Buttons | Modulino interface | According to Modulino library |
 
-> ⚠️ [Any pitfalls: e.g. "The button uses the internal pull-up, so it reads 0 when pressed."]
+> ⚠️ Verify the exact board models, power connections and connector details against the physical setup. Use a suitable power supply for the servo and a common ground with the controller.
 
 ### 2. 3D-Printed Parts
 
-<!-- If you 3D printed or laser cut ANYTHING, upload:
-     - the printable files (.stl / .3mf) in 3d-models/stl/
-     - the editable source (.f3d, .step, .blend, Tinkercad link, …) in 3d-models/source/
-     and list the print settings so others get the same result.
-     If you did not print anything, describe your enclosure instead and delete the table. -->
-
-| Part | File | Qty | Material | Layer height | Infill | Supports | Print time |
-|------|------|-----|----------|--------------|--------|----------|------------|
-| Case bottom | [`case_bottom.stl`](3d-models/stl/case_bottom.stl) | 1 | PLA | 0.2 mm | 15 % | No | ~3 h |
-| Case lid | [`case_lid.stl`](3d-models/stl/case_lid.stl) | 1 | PLA | 0.2 mm | 15 % | Yes | ~2 h |
-| Button holder | [`button_holder.stl`](3d-models/stl/button_holder.stl) | 2 | PETG | 0.2 mm | 20 % | No | ~20 min |
-
-**Source files:** [`3d-models/source/`](3d-models/source/) – [Fusion 360 / Tinkercad link / OnShape link]  
-**Printer used:** [e.g. Prusa MK4, Bambu Lab P1S]
-
-![Render of the enclosure](docs/assets/images/enclosure-render.png)
+[Add details if the bucket, enclosure or other parts are 3D-printed. If no parts are 3D-printed, describe how the components are mounted and remove this section.]
 
 ### 3. Assembly
 
-1. [Print all parts. Remove supports from the lid.]
-2. [Insert the arcade buttons into the lid and secure them with the nuts.]
-3. [Solder / connect the wires following the wiring diagram.]
-4. [Mount the board on the standoffs with M3 screws.]
-5. [Close the case.]
+1. Connect the distance sensor to the sender board using I²C.
+2. Connect the LCD, Modulino Pixels, Modulino Buzzer and Modulino Buttons to the game-controller board.
+3. Connect the red and blue player buttons to `A0` and `A1`.
+4. Connect the servo signal wire to `A2` and provide suitable power.
+5. Position the distance sensor so that it detects a ball entering the bucket.
+6. Check the wiring and power both boards.
 
-<!-- Photos of intermediate steps are worth a lot here. -->
-| Step 2 | Step 3 | Step 5 |
-|--------|--------|--------|
-| ![](docs/assets/images/assembly-1.jpg) | ![](docs/assets/images/assembly-2.jpg) | ![](docs/assets/images/assembly-3.jpg) |
+[Add photos of the assembly and the completed setup.]
 
 ### 4. Uploading the Code
 
-<!-- Several boards (e.g. a controller + a receiver talking over ESP-NOW)?
-     Put each one's code in its own folder (src/controller/, src/receiver/),
-     write the upload steps per board, and say how to find/set MAC addresses. -->
+The project uses two MicroPython programs:
 
-1. Flash MicroPython onto the board using the **Arduino MicroPython Installer** ([install guide](https://docs.arduino.cc/micropython/first-steps/install-guide/)).
-2. Open this repository in **VS Code** and connect the board via USB.
-3. Install the libraries in the extension's **Manage Libraries** view: search the Arduino package index (e.g. `modulino`), or install from GitHub by URL (e.g. `github:arduino/arduino-modulino-mpy`).
-4. Upload everything from [`src/`](src/) (including the `lib/` folder) to the board using the extension's **Board File System** view.
-5. *(Optional)* Copy `src/secrets_example.py` to `secrets.py`, enter your WiFi credentials and upload it too.
-6. Reset the board – `main.py` runs automatically.
+- `main_arduino2.py` is the distance-sensor sender. It detects the ball and sends `POINT` via ESP-NOW.
+- `main_arduino1.py` is the game controller. It receives the message, manages the game and controls the display, LEDs, buzzer and servo.
 
-> 💡 While developing, use **Mount Folder** to make `src/` available on the board without uploading, and **Run current file** to test a script.
+1. Install compatible MicroPython firmware on both boards.
+2. Open the project files in your editor and connect the corresponding board.
+3. Install or copy the required libraries (`modulino`, the LCD driver and the ESP-NOW manager) to the appropriate board.
+4. Upload `main_arduino2.py` to the sender board and `main_arduino1.py` to the game-controller board.
+5. Make sure the ESP-NOW implementations used by both programs are compatible and that both devices can communicate.
+6. Restart both boards and check the serial output for startup messages and MAC addresses.
 
-### 5. Companion Software (optional)
-
-<!-- Does your project talk to a computer, web app, Processing sketch or phone?
-     Explain how to install and run it (commands, dependencies, versions), how it
-     connects to the board (Serial, WiFi, BLE, …), and put its code in /app.
-     Delete this section otherwise. -->
-
-[e.g. `cd app && npm install && npm run dev`, then connect the board via USB and click "Connect".]
-
-### 6. Configuration (optional)
-
-<!-- Anything a builder might want to change: pins, timings, difficulty,
-     WiFi, language, number of players… Point to the exact constants in the code. -->
+### 5. Configuration
 
 | Setting | File | Default | Description |
 |---------|------|---------|-------------|
-| `ROUND_TIME` | `src/config.py` | `60` | Length of a round in seconds |
-| `BUTTON_PIN` | `src/config.py` | `2` | GPIO of the start button |
+| `DISTANZ_GRENZE` | `main_arduino2.py` | `10` | Distance threshold in centimetres for detecting a ball. |
+| `COOLDOWN` | `main_arduino2.py` | `10000` | Minimum time between detected points, in milliseconds. |
+| `SERVO_MIN` | `main_arduino1.py` | `500` | Lower servo position value. |
+| `SERVO_MAX` | `main_arduino1.py` | `800` | Upper servo position value. |
+| `SERVO_STRECKE_MS` | `main_arduino1.py` | `1200` | Duration used for servo movement across its range, in milliseconds. |
+| `SERVO_UPDATE_MS` | `main_arduino1.py` | `20` | Minimum interval between servo updates, in milliseconds. |
 
 ---
 
 ## Code Overview
 
-<!-- Help others understand (and modify) your code. Briefly describe each file
-     and the overall program flow.
-     Don't paste your whole program into the README – link to the files instead.
-     A short snippet (≤ 15 lines) to explain a tricky part is fine. -->
-
-```
-src/
-├── main.py            # Entry point: setup + main loop / state machine
-├── config.py          # Pins and settings
-├── secrets_example.py # WiFi credentials template (copy to secrets.py)
-└── lib/               # Third-party / helper libraries
+```text
+.
+├── main_arduino1.py    # Game controller: game logic and outputs
+├── main_arduino2.py    # Distance sensor: ball detection and ESP-NOW sender
+└── README.md           # Project documentation
 ```
 
-**Program flow:** [Describe in a few sentences: what happens on start-up, how the main loop works, how input is read (polling, interrupts, async), how states change.]
+**Program flow:** The sender continuously reads the distance sensor. If the measured distance falls below `DISTANZ_GRENZE`, the ball is treated as detected. A new point is only sent when the sensor changes from not-detected to detected and the cooldown has elapsed. The sender broadcasts `POINT` via ESP-NOW.
+
+The game controller listens for ESP-NOW messages. When it receives `POINT`, it calls the scoring function and awards a point to the active player. It then updates the LCD, plays a buzzer tone, checks level progression and adjusts the servo behaviour. The main loop also checks the buttons and updates timed LCD messages.
 
 ### How it works
 
-<!-- Explain the role of each key component and how the parts talk to each other.
-     One short paragraph per component. -->
+- **Distance sensor:** Measures distance in centimetres. A value below `DISTANZ_GRENZE` is interpreted as a ball in the bucket.
+- **ESP-NOW sender:** Sends `POINT` when a new ball detection is registered. A cooldown prevents repeated scoring too quickly.
+- **Game controller:** Receives the point message and assigns it to the active player. It supports single-player and two-player modes.
+- **LCD:** Shows the selected game mode, active player's score, level messages and reset prompts.
+- **LEDs:** Show white in the main menu/reset state, red for player 1, blue for player 2 and red/blue together in two-player mode.
+- **Buzzer:** Plays a tone when a point is scored.
+- **Servo:** Stays in the middle for levels 1–3, moves smoothly between its limits for levels 4–6 and moves to random targets for levels 7–9.
 
-- **[Modulino Movement]:** [Core input. A peak in acceleration is detected as a step; the tilt direction decides where the player moves.]
-- **[LED Matrix]:** [Shows the maze state. Also used for debugging.]
-- **[ESP-NOW link]:** [The controller sends `(row_change, col_change)`; the receiver answers with `"wall"`, `"ok"` or `"goal"`.]
-
-**Interesting parts:** [Highlight 1–2 pieces of code you're proud of or that were tricky, e.g. debouncing, non-blocking timers, ESP-NOW communication. Link to the line: `src/main.py#L42`.]
+**Interesting parts:** The sender uses edge detection (`ball_aktuell and not ball_vorher`) together with a cooldown. This helps ensure that one ball detection creates one point instead of repeatedly scoring while the ball remains in front of the sensor. The receiver uses non-blocking timing for servo movement and LCD messages so that the main loop can continue checking inputs and receiving messages.
 
 ---
 
 ## Credits & License
 
-- [Library / tutorial / 3D model you reused – with link and author]
-- [Sound effects from … ]
-- Thanks to [ … ]
+- [Add the authors and sources of the libraries used.]
+- [Add tutorials, hardware designs or other resources you reused.]
+- Thanks to [add contributors and support].
 
-This project is licensed under the [MIT License](LICENSE). <!-- or choose another: https://choosealicense.com -->
+This project is licensed under the [MIT License](LICENSE). [Confirm the license and add the corresponding `LICENSE` file.]
 
 ---
 
 ## Feedback and Questions
 
-Interested in this project or want to build your own? Open an [issue](../../issues) or get in touch: [Instagram / LinkedIn / email].
+Interested in this project or want to build your own? Open an [issue](../../issues) or get in touch: [add contact details].
