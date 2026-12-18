@@ -6,8 +6,8 @@ Bucket Challenge is a physical ball-throwing game. A distance sensor detects whe
 
 ▶️ **[Watch the demo video](docs/assets/video/demo.mp4)**
 
-**Team:** [Name 1](https://github.com/username1), [Name 2](https://github.com/username2)  
-**Course:** Physical Computing, OST – [Semester, Year]
+**Team:** [Audrey](https://github.com/username1), [Mia](https://github.com/username2)  
+**Course:** Physical Computing, OST – [01.Semster, 2026]
 
 ---
 
